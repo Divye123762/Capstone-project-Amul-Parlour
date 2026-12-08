@@ -1,0 +1,61 @@
+id,customer_id,parlour_id,text,true_category,true_priority,created_on
+1,25,4,The dahi was watery and not fresh at all. I expect a replacement.,quality,P3,2026-10-25
+2,21,1,The parlour kept me waiting well past my slot. I had to leave for work.,delay,P3,2026-10-03
+3,32,1,The total on my bill was higher than the menu price. Please check the charge.,billing,P2,2026-10-29
+4,16,3,The counter staff spoke rudely when I asked about my order. It was a poor experience.,staff,P3,2026-10-19
+5,36,5,The fridge shelf looked unclean and the container was sticky. This is a health concern.,hygiene,P1,2026-10-05
+6,29,2,My butter pack was soft and greasy when I opened it. This is not what I normally get.,quality,P2,2026-10-29
+7,27,3,The parlour kept me waiting well past my slot. Please fix the slot timing.,delay,P3,2026-10-27
+8,33,1,I was charged twice for the same order. I need this corrected.,billing,P2,2026-10-11
+9,33,4,The person at the counter was dismissive and impatient. Please speak to the team.,staff,P3,2026-10-14
+10,40,5,I found a hair strand in my ice cream tub. This is a health concern.,hygiene,P1,2026-10-05
+11,34,3,The dahi was watery and not fresh at all. I expect a replacement.,quality,P3,2026-10-11
+12,45,1,The order status stayed on preparing for a very long time. Please fix the slot timing.,delay,P2,2026-10-17
+13,22,5,I was charged twice for the same order. Please check the charge.,billing,P2,2026-10-07
+14,21,5,Nobody at the counter helped me find my order. It was a poor experience.,staff,P3,2026-10-01
+15,10,4,The fridge shelf looked unclean and the container was sticky. I did not eat it.,hygiene,P1,2026-10-26
+16,26,3,My butter pack was soft and greasy when I opened it. I expect a replacement.,quality,P2,2026-10-30
+17,42,1,The order status stayed on preparing for a very long time. Please fix the slot timing.,delay,P2,2026-10-16
+18,30,4,I was charged twice for the same order. Please check the charge.,billing,P2,2026-10-16
+19,41,4,The staff ignored my question and answered the next customer. Training is needed.,staff,P3,2026-10-29
+20,41,1,There was an insect near the counter display. Please inspect the parlour.,hygiene,P1,2026-10-28
+21,47,5,The paneer tasted sour and had an odd smell. Please look into it.,quality,P2,2026-10-27
+22,35,3,My pickup slot was 11:00 but the order was ready only after an hour. This has happened before.,delay,P3,2026-10-22
+23,17,4,The total on my bill was higher than the menu price. Please check the charge.,billing,P2,2026-10-16
+24,43,2,The person at the counter was dismissive and impatient. It was a poor experience.,staff,P3,2026-10-22
+25,15,3,The fridge shelf looked unclean and the container was sticky. This is a health concern.,hygiene,P1,2026-10-06
+26,42,3,The lassi was flat and tasted stale. Please look into it.,quality,P2,2026-10-01
+27,21,2,I waited forty minutes at the counter for my order. This has happened before.,delay,P3,2026-10-20
+28,32,5,A cancelled order was still billed to me. Please check the charge.,billing,P2,2026-10-24
+29,46,3,Nobody at the counter helped me find my order. Please speak to the team.,staff,P3,2026-10-21
+30,47,3,The parlour floor was dirty and there were flies near the fridge. I did not eat it.,hygiene,P1,2026-10-21
+31,47,1,The lassi was flat and tasted stale. I expect a replacement.,quality,P2,2026-10-05
+32,16,3,The parlour kept me waiting well past my slot. I had to leave for work.,delay,P3,2026-10-01
+33,23,2,I was charged twice for the same order. Please check the charge.,billing,P2,2026-10-26
+34,44,3,The counter staff spoke rudely when I asked about my order. Please speak to the team.,staff,P3,2026-10-29
+35,28,5,The parlour floor was dirty and there were flies near the fridge. This is a health concern.,hygiene,P1,2026-10-21
+36,14,4,The paneer tasted sour and had an odd smell. Please look into it.,quality,P2,2026-10-11
+37,38,5,My pickup slot was 11:00 but the order was ready only after an hour. This has happened before.,delay,P3,2026-10-02
+38,47,2,The total on my bill was higher than the menu price. Please check the charge.,billing,P2,2026-10-30
+39,26,3,The person at the counter was dismissive and impatient. Training is needed.,staff,P3,2026-10-29
+40,28,5,There was an insect near the counter display. Please inspect the parlour.,hygiene,P1,2026-10-06
+41,12,3,My butter pack was soft and greasy when I opened it. I expect a replacement.,quality,P2,2026-10-02
+42,32,2,I waited forty minutes at the counter for my order. I had to leave for work.,delay,P3,2026-10-30
+43,28,1,The total on my bill was higher than the menu price. I need this corrected.,billing,P2,2026-10-14
+44,29,2,Nobody at the counter helped me find my order. It was a poor experience.,staff,P3,2026-10-09
+45,47,5,The fridge shelf looked unclean and the container was sticky. This is a health concern.,hygiene,P1,2026-10-20
+46,25,4,The paneer tasted sour and had an odd smell. Please look into it.,quality,P2,2026-10-08
+47,42,4,The order status stayed on preparing for a very long time. This has happened before.,delay,P2,2026-10-19
+48,22,5,I was charged twice for the same order. Kindly review my account.,billing,P2,2026-10-01
+49,17,3,The staff ignored my question and answered the next customer. Training is needed.,staff,P3,2026-10-09
+50,12,3,The parlour floor was dirty and there were flies near the fridge. This is a health concern.,hygiene,P1,2026-10-13
+51,36,1,The lassi was flat and tasted stale. Please look into it.,quality,P2,2026-10-12
+52,17,1,My pickup slot was 11:00 but the order was ready only after an hour. Please fix the slot timing.,delay,P3,2026-10-12
+53,20,4,The bill showed an item I never ordered. Kindly review my account.,billing,P2,2026-10-02
+54,42,5,The person at the counter was dismissive and impatient. It was a poor experience.,staff,P3,2026-10-22
+55,10,4,The parlour floor was dirty and there were flies near the fridge. This is a health concern.,hygiene,P1,2026-10-17
+56,18,1,The lassi was flat and tasted stale. This is not what I normally get.,quality,P2,2026-10-17
+57,38,1,The order status stayed on preparing for a very long time. This has happened before.,delay,P2,2026-10-06
+58,12,2,A cancelled order was still billed to me. Kindly review my account.,billing,P2,2026-10-13
+59,22,2,The counter staff spoke rudely when I asked about my order. It was a poor experience.,staff,P3,2026-10-28
+60,11,2,I found a hair strand in my ice cream tub. This is a health concern.,hygiene,P1,2026-10-30

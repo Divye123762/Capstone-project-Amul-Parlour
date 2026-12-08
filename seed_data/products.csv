@@ -1,0 +1,31 @@
+id,parlour_id,name,category,price_inr,stock
+1,1,Chaas 200 ml,beverage,15,30
+2,1,Kool Cafe 200 ml,beverage,35,35
+3,1,Lassi 200 ml,beverage,25,36
+4,1,Ghee 500 ml,dairy,320,51
+5,1,Butter 100 g,dairy,58,57
+6,2,Masti Dahi 400 g,dairy,40,49
+7,2,Ghee 500 ml,dairy,320,45
+8,2,Fresh Paneer 200 g,dairy,95,56
+9,2,Shrikhand 250 g,dairy,85,38
+10,2,Cheese Slices 200 g,dairy,140,38
+11,3,Shrikhand 250 g,dairy,85,33
+12,3,Chaas 200 ml,beverage,15,59
+13,3,Ice Cream Tub 500 ml,frozen,210,59
+14,3,Kool Cafe 200 ml,beverage,35,58
+15,3,Ghee 500 ml,dairy,320,28
+16,4,Lassi 200 ml,beverage,25,30
+17,4,Chaas 200 ml,beverage,15,44
+18,4,Butter 100 g,dairy,58,28
+19,4,Ice Cream Tub 500 ml,frozen,210,53
+20,4,Masti Dahi 400 g,dairy,40,44
+21,5,Ghee 500 ml,dairy,320,57
+22,5,Masti Dahi 400 g,dairy,40,36
+23,5,Ice Cream Tub 500 ml,frozen,210,49
+24,5,Fresh Paneer 200 g,dairy,95,52
+25,5,Butter 100 g,dairy,58,54
+26,6,Chaas 200 ml,beverage,15,60
+27,6,Fresh Paneer 200 g,dairy,95,38
+28,6,Shrikhand 250 g,dairy,85,47
+29,6,Kool Cafe 200 ml,beverage,35,60
+30,6,Ghee 500 ml,dairy,320,32

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!-- Part E — Amul Parlour Pre-Order Desk Web Console -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amul Parlour Pre-Order Desk</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #b91c1c;
+      --accent-dark: #991b1b;
+      --border: #e5e7eb;
+      --error: #dc2626;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+    main {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .hidden { display: none; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: #374151;
+    }
+    button.secondary:hover {
+      background: #1f2937;
+    }
+    .error { color: var(--error); font-weight: 600; }
+    .success { color: var(--success); font-weight: 600; }
+    .muted { color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Amul Parlour Pre-Order Desk</h1>
+  </header>
+  <main>
+    <section id="login-card" class="card">
+      <h2>Sign In</h2>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="text" autocomplete="username" placeholder="customer1@mail.test">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password">
+        <button type="submit">Log in</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="card topbar">
+        <span id="who"></span>
+        <button id="logout" type="button" class="secondary">Log out</button>
+      </div>
+
+      <section class="card">
+        <h2>Orders</h2>
+        <p id="orders-status"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pickup Slot</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </section>
+
+      <section id="complaint-card" class="card hidden">
+        <h2>File a Complaint</h2>
+        <form id="complaint-form">
+          <label for="complaint-parlour">Parlour ID</label>
+          <input id="complaint-parlour" name="parlour_id" type="number" min="1" value="1">
+          <label for="complaint-text">Complaint Details</label>
+          <textarea id="complaint-text" name="text" rows="3" placeholder="Describe your issue (10-500 characters)..."></textarea>
+          <button type="submit">Submit Complaint</button>
+        </form>
+        <p id="complaint-result"></p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    const NEXT_STATUS = {
+      placed: "accepted",
+      accepted: "preparing",
+      preparing: "ready",
+      ready: "collected"
+    };
+
+    const loginCard = document.getElementById("login-card");
+    const loginForm = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const messageEl = document.getElementById("message");
+
+    const appSection = document.getElementById("app");
+    const whoEl = document.getElementById("who");
+    const logoutBtn = document.getElementById("logout");
+    const ordersStatusEl = document.getElementById("orders-status");
+    const ordersBodyEl = document.getElementById("orders-body");
+
+    const complaintCard = document.getElementById("complaint-card");
+    const complaintForm = document.getElementById("complaint-form");
+    const complaintParlourInput = document.getElementById("complaint-parlour");
+    const complaintTextInput = document.getElementById("complaint-text");
+    const complaintResultEl = document.getElementById("complaint-result");
+
+    function getToken() {
+      return localStorage.getItem("token");
+    }
+
+    function getRole() {
+      return localStorage.getItem("role");
+    }
+
+    function authHeaders(extra = {}) {
+      const token = getToken();
+      return {
+        ...extra,
+        Authorization: `Bearer ${token}`
+      };
+    }
+
+    async function extractError(res, fallback) {
+      try {
+        const data = await res.json();
+        if (typeof data.detail === "string") return data.detail;
+        if (Array.isArray(data.detail) && data.detail.length > 0) {
+          return data.detail.map((e) => e.msg || JSON.stringify(e)).join("; ");
+        }
+      } catch (_) {}
+      return fallback || `Request failed (${res.status})`;
+    }
+
+    async function loadOrders() {
+      ordersStatusEl.className = "";
+      ordersStatusEl.textContent = "Loading orders...";
+      ordersBodyEl.textContent = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/orders?limit=20`, {
+          headers: authHeaders()
+        });
+        if (!res.ok) {
+          ordersStatusEl.className = "error";
+          ordersStatusEl.textContent = await extractError(res, "Failed to load orders");
+          return;
+        }
+        const orders = await res.json();
+        if (orders.length === 0) {
+          ordersStatusEl.className = "muted";
+          ordersStatusEl.textContent = "No orders yet.";
+          return;
+        }
+
+        ordersStatusEl.textContent = "";
+        const role = getRole();
+        const isStaff = role === "parlour_manager" || role === "admin";
+
+        for (const order of orders) {
+          const tr = document.createElement("tr");
+
+          const tdId = document.createElement("td");
+          tdId.textContent = String(order.id);
+          tr.appendChild(tdId);
+
+          const tdSlot = document.createElement("td");
+          tdSlot.textContent = order.pickup_slot;
+          tr.appendChild(tdSlot);
+
+          const tdStatus = document.createElement("td");
+          tdStatus.textContent = order.status;
+          tr.appendChild(tdStatus);
+
+          const tdTotal = document.createElement("td");
+          tdTotal.textContent = `INR ${order.total_inr}`;
+          tr.appendChild(tdTotal);
+
+          const tdAction = document.createElement("td");
+          const next = NEXT_STATUS[order.status];
+          if (isStaff && next) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = `Mark ${next}`;
+            btn.dataset.id = String(order.id);
+            btn.dataset.next = next;
+            tdAction.appendChild(btn);
+          }
+          tr.appendChild(tdAction);
+
+          ordersBodyEl.appendChild(tr);
+        }
+      } catch (err) {
+        ordersStatusEl.className = "error";
+        ordersStatusEl.textContent = err.message || "Network error while loading orders";
+      }
+    }
+
+    function showApp(user) {
+      loginCard.classList.add("hidden");
+      appSection.classList.remove("hidden");
+      whoEl.textContent = `${user.email} (${user.role})`;
+      if (user.role === "customer") {
+        complaintCard.classList.remove("hidden");
+      } else {
+        complaintCard.classList.add("hidden");
+      }
+      loadOrders();
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      messageEl.className = "";
+      messageEl.textContent = "";
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!email || !password) {
+        messageEl.className = "error";
+        messageEl.textContent = "Please enter both email and password.";
+        return;
+      }
+
+      try {
+        const loginRes = await fetch(`${API_BASE}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        if (!loginRes.ok) {
+          messageEl.className = "error";
+          messageEl.textContent = await extractError(loginRes, "Login failed");
+          return;
+        }
+        const tokenData = await loginRes.json();
+        localStorage.setItem("token", tokenData.access_token);
+
+        const meRes = await fetch(`${API_BASE}/users/me`, {
+          headers: authHeaders()
+        });
+        if (!meRes.ok) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("role");
+          messageEl.className = "error";
+          messageEl.textContent = await extractError(meRes, "Failed to load user profile");
+          return;
+        }
+        const user = await meRes.json();
+        localStorage.setItem("role", user.role);
+        passwordInput.value = "";
+        showApp(user);
+      } catch (err) {
+        messageEl.className = "error";
+        messageEl.textContent = err.message || "Network error during login";
+      }
+    });
+
+    ordersBodyEl.addEventListener("click", async (event) => {
+      if (event.target.tagName !== "BUTTON") return;
+      const orderId = event.target.dataset.id;
+      const nextStatus = event.target.dataset.next;
+      if (!orderId || !nextStatus) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/orders/${orderId}/status`, {
+          method: "PATCH",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ status: nextStatus })
+        });
+        if (!res.ok) {
+          ordersStatusEl.className = "error";
+          ordersStatusEl.textContent = await extractError(res, "Failed to update order status");
+          return;
+        }
+        await loadOrders();
+      } catch (err) {
+        ordersStatusEl.className = "error";
+        ordersStatusEl.textContent = err.message || "Network error updating order";
+      }
+    });
+
+    complaintForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      complaintResultEl.className = "";
+      complaintResultEl.textContent = "";
+
+      const parlourId = Number(complaintParlourInput.value);
+      const text = complaintTextInput.value;
+
+      try {
+        const res = await fetch(`${API_BASE}/complaints`, {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ parlour_id: parlourId, text })
+        });
+        if (!res.ok) {
+          complaintResultEl.className = "error";
+          complaintResultEl.textContent = await extractError(res, "Failed to submit complaint");
+          return;
+        }
+        const data = await res.json();
+        complaintResultEl.className = "success";
+        complaintResultEl.textContent = `Filed as ${data.category} / ${data.priority} - ${data.summary}`;
+        complaintTextInput.value = "";
+      } catch (err) {
+        complaintResultEl.className = "error";
+        complaintResultEl.textContent = err.message || "Network error submitting complaint";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+      ordersBodyEl.textContent = "";
+      ordersStatusEl.textContent = "";
+      ordersStatusEl.className = "";
+      complaintResultEl.textContent = "";
+      complaintResultEl.className = "";
+      messageEl.textContent = "";
+      messageEl.className = "";
+      appSection.classList.add("hidden");
+      complaintCard.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
